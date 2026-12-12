@@ -1,0 +1,13 @@
+# Dependencies & build output
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Local media & OS files
+Videos/
+.DS_Store
+
+# Vercel & environment files
+.vercel/
+.env
+.env.*

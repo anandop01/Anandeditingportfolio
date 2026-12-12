@@ -1,0 +1,6 @@
+node_modules/
+dist/
+Videos/
+.git/
+.DS_Store
+*.tsbuildinfo
