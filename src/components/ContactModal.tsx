@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Check, Copy, Mail, Send, X } from 'lucide-react';
+import { Check, Copy, Mail, MessageCircle, Send, X } from 'lucide-react';
 import { HERO_DARK_PILL_CLASS } from './ContactButton';
 
 interface ContactModalProps {
@@ -8,14 +8,16 @@ interface ContactModalProps {
   onClose: () => void;
 }
 
-const CONTACT_EMAIL = 'hello@anandstudio.com';
+const CONTACT_EMAIL = 'anand@7venx.com';
+const WHATSAPP_NUMBER = '+917479933375';
+const WHATSAPP_URL = 'https://wa.me/917479933375';
 
 export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) => {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
   const [submitted, setSubmitted] = useState(false);
-  const [copied, setCopied] = useState(false);
+  const [copiedField, setCopiedField] = useState<'email' | 'whatsapp' | null>(null);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -26,11 +28,11 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [isOpen, onClose]);
 
-  const handleCopyEmail = async () => {
+  const handleCopy = async (value: string, field: 'email' | 'whatsapp') => {
     try {
-      await navigator.clipboard.writeText(CONTACT_EMAIL);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+      await navigator.clipboard.writeText(value);
+      setCopiedField(field);
+      setTimeout(() => setCopiedField(null), 2000);
     } catch {
       // Clipboard may be unavailable in restricted contexts
     }
@@ -38,6 +40,17 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    const trimmedName = name.trim();
+    const trimmedEmail = email.trim();
+    const trimmedMessage = message.trim();
+
+    const subject = encodeURIComponent(`Video Editing Inquiry from ${trimmedName}`);
+    const body = encodeURIComponent(
+      `Name: ${trimmedName}\nEmail: ${trimmedEmail}\n\nProject Details:\n${trimmedMessage}`
+    );
+
+    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+
     setSubmitted(true);
     setTimeout(() => {
       setSubmitted(false);
@@ -45,7 +58,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
       setEmail('');
       setMessage('');
       onClose();
-    }, 1400);
+    }, 1800);
   };
 
   return (
@@ -91,37 +104,73 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
               </button>
             </div>
 
-            <div className="flex items-center justify-between gap-3 rounded-2xl border border-black/[0.07] bg-[#F7F7F4] px-4 py-3 mb-6">
-              <div className="flex items-center gap-3 min-w-0">
-                <Mail className="w-4 h-4 text-[#111111] shrink-0" />
-                <span className="font-sans text-sm text-[#111111] truncate">{CONTACT_EMAIL}</span>
+            <div className="flex flex-col gap-2.5 mb-6">
+              <div className="flex items-center justify-between gap-3 rounded-2xl border border-black/[0.07] bg-[#F7F7F4] px-4 py-3">
+                <a
+                  href={`mailto:${CONTACT_EMAIL}`}
+                  className="flex items-center gap-3 min-w-0 hover:opacity-75 transition-opacity"
+                >
+                  <Mail className="w-4 h-4 text-[#111111] shrink-0" />
+                  <span className="font-sans text-sm text-[#111111] truncate">{CONTACT_EMAIL}</span>
+                </a>
+                <button
+                  type="button"
+                  onClick={() => handleCopy(CONTACT_EMAIL, 'email')}
+                  className="flex items-center gap-1.5 font-sans text-xs font-medium text-[#52525B] hover:text-[#111111] transition-colors shrink-0 cursor-pointer"
+                >
+                  {copiedField === 'email' ? (
+                    <>
+                      <Check className="w-3.5 h-3.5 text-[#111111]" />
+                      Copied
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="w-3.5 h-3.5" />
+                      Copy
+                    </>
+                  )}
+                </button>
               </div>
-              <button
-                type="button"
-                onClick={handleCopyEmail}
-                className="flex items-center gap-1.5 font-sans text-xs font-medium text-[#52525B] hover:text-[#111111] transition-colors shrink-0 cursor-pointer"
-              >
-                {copied ? (
-                  <>
-                    <Check className="w-3.5 h-3.5 text-[#111111]" />
-                    Copied
-                  </>
-                ) : (
-                  <>
-                    <Copy className="w-3.5 h-3.5" />
-                    Copy
-                  </>
-                )}
-              </button>
+
+              <div className="flex items-center justify-between gap-3 rounded-2xl border border-black/[0.07] bg-[#F7F7F4] px-4 py-3">
+                <a
+                  href={WHATSAPP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-3 min-w-0 hover:opacity-75 transition-opacity"
+                >
+                  <MessageCircle className="w-4 h-4 text-[#111111] shrink-0" />
+                  <span className="font-sans text-sm text-[#111111] truncate">
+                    WhatsApp · {WHATSAPP_NUMBER}
+                  </span>
+                </a>
+                <button
+                  type="button"
+                  onClick={() => handleCopy(WHATSAPP_NUMBER, 'whatsapp')}
+                  className="flex items-center gap-1.5 font-sans text-xs font-medium text-[#52525B] hover:text-[#111111] transition-colors shrink-0 cursor-pointer"
+                >
+                  {copiedField === 'whatsapp' ? (
+                    <>
+                      <Check className="w-3.5 h-3.5 text-[#111111]" />
+                      Copied
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="w-3.5 h-3.5" />
+                      Copy
+                    </>
+                  )}
+                </button>
+              </div>
             </div>
 
             {submitted ? (
               <div className="py-10 text-center">
                 <p className="font-heading font-bold uppercase tracking-tight text-2xl text-[#111111] mb-2">
-                  Inquiry <span className="font-semibold text-[#6B7280]">received.</span>
+                  Draft <span className="font-semibold text-[#6B7280]">ready.</span>
                 </p>
                 <p className="font-sans text-sm text-[#6B7280]">
-                  Thanks for reaching out. Anand will get back to you shortly.
+                  Opening your email app addressed to {CONTACT_EMAIL}.
                 </p>
               </div>
             ) : (

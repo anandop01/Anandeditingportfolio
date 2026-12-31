@@ -21,7 +21,7 @@ import {
   Wand2,
   type LucideIcon,
 } from 'lucide-react';
-import portraitCutout from '../assets/anand-cutout.png';
+import creatorDesk from '../assets/creator-desk.png';
 
 interface HeroSectionProps {
   onOpenContact: () => void;
@@ -112,7 +112,7 @@ const ORBIT_CARDS: OrbitCardSpec[] = [
 const REEL_CHIPS = [
   'https://i.ytimg.com/vi/ivZCXG8HVAU/oar2.jpg',
   'https://i.ytimg.com/vi/34VZ64tPaMs/oar2.jpg',
-  'https://i.ytimg.com/vi/C6o517VuOAk/oar2.jpg',
+  'https://i.ytimg.com/vi/0WN9Y9muba4/oar2.jpg',
   'https://i.ytimg.com/vi/XaYXMcrXSpo/oar2.jpg',
 ];
 
@@ -131,12 +131,12 @@ const OrbitingCard: React.FC<OrbitingCardProps> = ({
 
   const x = useTransform(scrollAngle, (delta) => {
     const rad = ((card.baseAngle + delta) * Math.PI) / 180;
-    return Math.sin(rad) * 252;
+    return Math.sin(rad) * 355;
   });
 
   const y = useTransform(scrollAngle, (delta) => {
     const rad = ((card.baseAngle + delta) * Math.PI) / 180;
-    return -Math.cos(rad) * 78;
+    return -Math.cos(rad) * 150;
   });
 
   const rotateY = useTransform(scrollAngle, (delta) => {
@@ -151,23 +151,23 @@ const OrbitingCard: React.FC<OrbitingCardProps> = ({
 
   const scale = useTransform(scrollAngle, (delta) => {
     const rad = ((card.baseAngle + delta) * Math.PI) / 180;
-    return 0.78 + (Math.cos(rad) + 1) * 0.14;
+    return 0.84 + (Math.cos(rad) + 1) * 0.11;
   });
 
   const opacity = useTransform(scrollAngle, (delta) => {
     const rad = ((card.baseAngle + delta) * Math.PI) / 180;
-    return 0.68 + (Math.cos(rad) + 1) * 0.16;
+    return 0.82 + (Math.cos(rad) + 1) * 0.09;
   });
 
   const zIndex = useTransform(scrollAngle, (delta) => {
     const rad = ((card.baseAngle + delta) * Math.PI) / 180;
-    return Math.cos(rad) >= -0.05 ? 30 : 10;
+    return Math.cos(rad) >= -0.05 ? 35 : 25;
   });
 
   return (
     <motion.div
       style={{ zIndex }}
-      className="hidden md:block absolute left-1/2 top-[34%] w-0 h-0 pointer-events-none"
+      className="hidden lg:block absolute left-1/2 top-[46%] w-0 h-0 pointer-events-none"
     >
       <motion.div
         data-orbit-card={card.id}
@@ -185,7 +185,7 @@ const OrbitingCard: React.FC<OrbitingCardProps> = ({
         }}
         className="will-change-transform"
       >
-        <div className="-translate-x-1/2 -translate-y-1/2 flex w-[178px] lg:w-[190px] rounded-2xl bg-gradient-to-br from-white/95 via-white/90 to-white/80 backdrop-blur-lg border border-white shadow-[0_14px_34px_rgba(0,0,0,0.12)] px-3.5 py-2.5 items-center gap-2.5 select-none pointer-events-auto">
+        <div className="-translate-x-1/2 -translate-y-1/2 flex w-[178px] xl:w-[194px] rounded-2xl bg-gradient-to-br from-white/95 via-white/90 to-white/85 backdrop-blur-lg border border-white shadow-[0_14px_34px_rgba(0,0,0,0.12)] px-3.5 py-2.5 items-center gap-2.5 select-none pointer-events-auto">
           <span
             className={`w-8 h-8 rounded-xl ${card.badgeClass} inline-flex items-center justify-center shrink-0 shadow-sm`}
           >
@@ -353,31 +353,41 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenContact }) => {
         <Sparkles className="w-4 h-4 text-[#111111] absolute" />
       </div>
 
-      {/* Center Stage: Zoomed Close-Up Portrait + 3D Scroll-Orbiting Cards */}
-      <div className="relative flex-1 w-full max-w-[1320px] mx-auto mt-2 sm:mt-3 min-h-[375px] sm:min-h-[395px] md:min-h-[415px] flex flex-col justify-end">
+      {/* Center Stage: 3D Creator Workstation + Scroll-Orbiting Cards */}
+      <div className="relative flex-1 w-full max-w-[1320px] mx-auto mt-2 sm:mt-3 min-h-[320px] sm:min-h-[400px] md:min-h-[430px] lg:min-h-[470px] flex flex-col justify-end">
+        {/* Ambient cyan-lime studio aura behind the workstation */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute left-1/2 top-[52%] -translate-x-1/2 -translate-y-1/2 w-[540px] sm:w-[700px] h-[300px] sm:h-[360px] rounded-full z-0 opacity-80"
+          style={{
+            background:
+              'radial-gradient(ellipse at 50% 50%, rgba(56, 189, 248, 0.14) 0%, rgba(198, 249, 40, 0.07) 45%, transparent 72%)',
+          }}
+        />
+
         {/* Delicate curved connector arcs */}
         <svg
           aria-hidden="true"
-          viewBox="0 0 1200 420"
+          viewBox="0 0 1200 460"
           fill="none"
           className="hidden lg:block pointer-events-none absolute inset-0 w-full h-full z-10"
         >
           <path
-            d="M 140 105 Q 175 255 345 255"
+            d="M 145 125 Q 190 265 315 265"
             stroke="#D4D4D8"
             strokeWidth="1.2"
           />
           <path
-            d="M 1060 155 Q 1020 275 845 275"
+            d="M 1055 145 Q 1005 270 885 270"
             stroke="#D4D4D8"
             strokeWidth="1.2"
           />
         </svg>
 
-        {/* Exact pixel-matched orbital wire centered on the head */}
+        {/* Orbital wire aligned around the workstation */}
         <div
           aria-hidden="true"
-          className="hidden md:block pointer-events-none absolute left-1/2 top-[34%] -translate-x-1/2 -translate-y-1/2 w-[504px] h-[156px] rounded-[50%] border border-[#D4D4D8]/70 z-10"
+          className="hidden lg:block pointer-events-none absolute left-1/2 top-[46%] -translate-x-1/2 -translate-y-1/2 w-[710px] h-[300px] rounded-[50%] border border-[#D4D4D8]/65 z-10"
         />
 
         {/* Left Floating Tilted Card */}
@@ -385,12 +395,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenContact }) => {
           initial={{ opacity: 0, x: -20, rotate: -7 }}
           animate={{ opacity: 1, x: 0, rotate: -7 }}
           transition={{ duration: 0.7, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-          className="hidden lg:block absolute left-0 xl:left-4 -top-10 z-20 w-[176px] rounded-[22px] bg-white/92 backdrop-blur-md border border-black/[0.06] p-4 shadow-[0_18px_40px_rgba(0,0,0,0.06)]"
+          className="hidden lg:block absolute left-0 top-0 z-20 w-[164px] rounded-[22px] bg-white/92 backdrop-blur-md border border-black/[0.06] p-3.5 shadow-[0_18px_40px_rgba(0,0,0,0.06)]"
         >
-          <div className="w-8 h-8 rounded-full bg-[#F4F4F5] text-[#111111] flex items-center justify-center mb-3">
+          <div className="w-8 h-8 rounded-full bg-[#F4F4F5] text-[#111111] flex items-center justify-center mb-2.5">
             <AudioWaveform className="w-4 h-4" />
           </div>
-          <p className="font-heading font-semibold text-sm leading-snug text-[#111111]">
+          <p className="font-heading font-semibold text-[13px] leading-snug text-[#111111]">
             Turn footage into progress.
           </p>
           <p className="font-sans text-[11px] leading-relaxed text-[#71717A] mt-1">
@@ -403,9 +413,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenContact }) => {
           initial={{ opacity: 0, x: 20, rotate: 6 }}
           animate={{ opacity: 1, x: 0, rotate: 6 }}
           transition={{ duration: 0.7, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
-          className="hidden lg:block absolute right-0 xl:right-4 -top-2 z-20 w-[178px] rounded-[22px] bg-white/92 backdrop-blur-md border border-black/[0.06] p-4 shadow-[0_18px_40px_rgba(0,0,0,0.06)]"
+          className="hidden lg:block absolute right-0 top-2 z-20 w-[166px] rounded-[22px] bg-white/92 backdrop-blur-md border border-black/[0.06] p-3.5 shadow-[0_18px_40px_rgba(0,0,0,0.06)]"
         >
-          <div className="flex items-center -space-x-2 mb-3">
+          <div className="flex items-center -space-x-2 mb-2.5">
             {REEL_CHIPS.slice(0, 3).map((thumb, idx) => (
               <img
                 key={idx}
@@ -419,7 +429,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenContact }) => {
               <Plus className="w-3 h-3" />
             </span>
           </div>
-          <p className="font-heading font-semibold text-sm leading-snug text-[#111111]">
+          <p className="font-heading font-semibold text-[13px] leading-snug text-[#111111]">
             Edits, tailored to your brand.
           </p>
           <p className="font-sans text-[11px] leading-relaxed text-[#71717A] mt-1">
@@ -427,22 +437,21 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenContact }) => {
           </p>
         </motion.div>
 
-        {/* Zoomed Close-Up Portrait Cutout Centered Bottom (Head, Neck & Upper Collar like reference) */}
+        {/* Center Isometric 3D Editing Desk Workstation */}
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
+          initial={{ opacity: 0, y: 24, scale: 0.97 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: 0.75, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-          className="relative z-20 mx-auto w-[340px] sm:w-[440px] md:w-[500px] h-[335px] sm:h-[375px] md:h-[405px] overflow-hidden pointer-events-none select-none"
+          className="relative z-20 mx-auto w-full max-w-[440px] sm:max-w-[520px] md:max-w-[540px] lg:max-w-[560px] pb-3 sm:pb-4 pointer-events-none select-none"
         >
           <img
-            src={portraitCutout}
-            alt="Anand, video editor and visual storyteller"
-            width={784}
+            src={creatorDesk}
+            alt="Anand's editing workstation with After Effects, Photoshop, camera gear, and drone"
+            width={1536}
             height={1024}
             draggable={false}
-            className="w-full h-auto block object-cover object-top scale-[1.18] -translate-x-[5%] origin-top contrast-[1.06] drop-shadow-[0_12px_36px_rgba(0,0,0,0.12)]"
+            className="w-full h-auto block object-contain drop-shadow-[0_24px_48px_rgba(0,0,0,0.16)]"
           />
-          <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#F2F2EE] via-[#F2F2EE]/55 to-transparent" />
         </motion.div>
 
         {/* Desktop: 6 Cards Orbiting in 3D Around Zoomed Face & Rotating on Scroll */}
@@ -456,7 +465,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenContact }) => {
         ))}
 
         {/* Mobile/Tablet: Responsive 2x3 Glass Grid */}
-        <div className="relative md:hidden z-30 grid grid-cols-2 sm:grid-cols-3 gap-2.5 pb-6">
+        <div className="relative lg:hidden z-30 grid grid-cols-2 sm:grid-cols-3 gap-2.5 pb-6">
           {ORBIT_CARDS.map((card) => {
             const Icon = card.icon;
             return (

@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Sparkles } from 'lucide-react';
+import { MessageCircle, Sparkles } from 'lucide-react';
 import { LiveProjectButton } from '../components/LiveProjectButton';
 import { ContactButton } from '../components/ContactButton';
 
@@ -40,14 +40,14 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     number: '03',
-    name: 'Gymshark Documentary',
-    category: 'Brand Documentary',
-    duration: '00:46',
-    youtubeId: 'C6o517VuOAk',
-    posterSrc: 'https://i.ytimg.com/vi/C6o517VuOAk/oar2.jpg',
+    name: '3rd UK Payment V2',
+    category: 'Talking Head & Motion',
+    duration: '00:43',
+    youtubeId: '0WN9Y9muba4',
+    posterSrc: 'https://i.ytimg.com/vi/0WN9Y9muba4/oar2.jpg',
     summary:
-      'Gritty documentary-style brand origin edit using textured film frames, subtle camera push-ins, and emotional pacing that builds momentum from garage beginnings to global scale.',
-    techniques: ['Film Texture', 'Story Pacing', 'Color Grade', 'Narrative Flow'],
+      'High-retention vertical creator edit combining clean studio grading, bold kinetic typography captions, and tight pacing built to keep viewer attention from the opening frame.',
+    techniques: ['Kinetic Captions', 'Pacing & Cuts', 'Studio Grade', '9:16 Master'],
   },
 ];
 
@@ -213,7 +213,16 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
             </p>
           </div>
 
-          <div className="relative z-10 shrink-0">
+          <div className="relative z-10 shrink-0 flex flex-wrap items-center gap-3">
+            <a
+              href="https://wa.me/917479933375"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full bg-[#F7F7F4] text-[#111111] border border-black/[0.08] font-sans font-medium text-xs sm:text-[13px] px-5 py-2.5 hover:border-black/25 hover:bg-white transition-all"
+            >
+              <MessageCircle className="w-3.5 h-3.5" />
+              <span>WhatsApp +917479933375</span>
+            </a>
             <ContactButton onClick={onOpenContact} label="Book an edit" />
           </div>
         </motion.div>
